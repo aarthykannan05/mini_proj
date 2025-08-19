@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP Learning Hub</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f6f9;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    #searchBar {
+      width: 100%;
+      padding: 10px;
+      margin: 15px 0;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    .lesson {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .lesson h3 {
+      margin: 0;
+      color: #444;
+    }
+    .lesson a {
+      display: inline-block;
+      margin-top: 8px;
+      color: #0077cc;
+      text-decoration: none;
+    }
+    .lesson a:hover {
+      text-decoration: underline;
+    }
+    .lesson button {
+      margin-top: 10px;
+      padding: 6px 12px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .lesson button.completed {
+      background: gray;
+    }
+  </style>
+</head>
+<body>
+  <h1>ERP Learning Hub</h1>
+  <input type="text" id="searchBar" placeholder="Search lessons...">
+
+  <div class="lesson" data-title="What is ERP?">
+    <h3>What is ERP?</h3>
+    <a href="https://www.youtube.com/watch?v=10JeksrGVjI" target="_blank">Watch Tutorial</a>
+    <button onclick="markCompleted(this)">Mark Completed</button>
+  </div>
+
+  <div class="lesson">
+    <h3>Debits & Credits</h3>
+    <a href="PLl48NMG4PlApULJcVN8xiy6QeA6efK56T" target="_blank">Watch Tutorial</a>
+    <button onclick="markCompleted(this)">Mark Completed</button>
+  </div>
+
+  <div class="lesson">
+    <h3>TallyPrime intro + setup</h3>
+    <a href="https://tallysolutions.com/learning-hub/getting-started-with-tallyprime/?srsltid=AfmBOoqCMynVkItt2IMpfQyR1wBjqiplYhs7GFo-lsprXRuiDi9jD8L6&utm_source=chatgpt.com" target="_blank">Watch Tutorial</a>
+    <button onclick="markCompleted(this)">Mark Completed</button>
+  </div>
+
+  <div class="lesson">
+    <h3>How to create company in Tally Prime?</h3>
+    <a href="https://www.youtube.com/playlist?list=PLt3SBUmtnRcJRTzmbXEsWJr4xZSYopSIP" target="_blank">Watch Tutorial</a>
+    <button onclick="markCompleted(this)">Mark Completed</button>
+  </div>
+
+  <div class="lesson">
+    <h3>Create Ledger in Tally Prime</h3>
+    <a href="https://www.youtube.com/playlist?list=PLYxH_qBgbWDfYSoR0yCsLz_09tDFwxwxk" target="_blank">Watch Tutorial</a>
+    <button onclick="markCompleted(this)">Mark Completed</button>
+  </div>
+
+  <div class="lesson">
+    <h3>Inventory/Stock Masters</h3>
+    <a href="https://www.youtube.com/playlist?list=PL3qtBkJmdgBmBnDug97ZSRN4GgMvh3vXe" target="_blank">
+    Watch Tutorial
+    </a>
+    <button onclick="markCompleted(this)">Mark Completed</button>
+  </div>
+
+  <div class="lesson">
+    <h3>Purchase & Sales</h3>
+    <a href="https://www.youtube.com/playlist?list=PL0PpgdtL94XH-ukzbIb1BO8peTTC0HZre" target="_blank">Watch Tutorial</a>
+    <button onclick="markCompleted(this)">Mark Completed</button>
+  </div>
+
+  <div class="lesson">
+    <h3>GST basics in Tally</h3>
+    <a href="https://www.youtube.com/playlist?list=PLy0QHfp19p8ANPWPjjEBuMpvSmNfopeBv" target="_blank">Watch Tutorial</a>
+    <button onclick="markCompleted(this)">Mark Completed</button>
+  </div>
+
+  <div class="lesson">
+    <h3>Banking</h3>
+    <a href="https://tallysolutions.com/global/learning-hub/?srsltid=AfmBOoqkVt3u6QTui_9o3gmfhD5tKw4Ejv8adaBO_1Emeoo7dJTLILRQ&utm_source=chatgpt.com" target="_blank">Watch Tutorial</a>
+    <button onclick="markCompleted(this)">Mark Completed</button>
+  </div>
+
+
+ <div class="lesson">
+    <h3>Business Reports</h3>
+    <a href="https://tallysolutions.com/global/learning-hub/?srsltid=AfmBOoqkVt3u6QTui_9o3gmfhD5tKw4Ejv8adaBO_1Emeoo7dJTLILRQ&utm_source=chatgpt.com" target="_blank">Watch Tutorial</a>
+    <button onclick="markCompleted(this)">Mark Completed</button>
+  </div> 
+
+  <script>
+   
+    const searchBar = document.getElementById('searchBar');
+    searchBar.addEventListener('keyup', function() {
+      let filter = searchBar.value.toLowerCase();
+      let lessons = document.getElementsByClassName('lesson');
+      for (let i = 0; i < lessons.length; i++) {
+        let title = lessons[i].getAttribute("data-title").toLowerCase();
+        if (title.includes(filter)) {
+          lessons[i].style.display = "";
+        } else {
+          lessons[i].style.display = "none";
+        }
+      }
+    });
+
+
+    function markCompleted(btn) {
+      btn.classList.add("completed");
+      btn.innerText = "Completed";
+      btn.disabled = true;
+    }
+  </script>
+</body>
+</html>
